@@ -1,0 +1,209 @@
+/* ==========================================
+   1. ตั้งค่าพื้นฐานเว็บ & โทนสีดาร์กโหมด
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Kanit', 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #0b111e; /* พื้นหลังสีน้ำเงินเข้มเกือบดำ */
+    color: #f8fafc;
+    line-height: 1.6;
+}
+
+/* หัวเว็บใหญ่ */
+header h1 {
+    background: linear-gradient(135deg, #1e3a8a, #ef4444);
+    color: #ffffff;
+    text-align: center;
+    padding: 50px 20px;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+}
+
+/* แถบเมนู (ปรับให้เข้มเกือบดำเพื่อขับให้ปุ่มเด่น และมีเส้นใต้สีน้ำเงิน) */
+nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+    background-color: #090d16; 
+    border-bottom: 2px solid #1e3a8a; 
+}
+
+nav li a {
+    display: block;
+    color: #94a3b8; /* สีเริ่มต้นเป็นเทา */
+    text-align: center;
+    padding: 18px 28px;
+    text-decoration: none;
+    font-weight: 600; /* ปรับตัวหนา */
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    transition: all 0.2s ease-in-out;
+}
+
+/* เอฟเฟกต์ตอนเมาส์ชี้ปุ่มเมนู */
+nav li a:hover {
+    color: #ffffff;
+    background-color: #ef4444; /* ชี้แล้วเปลี่ยนเป็นแดงดุดัน */
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.5); /* แสงนีออนแดงเรืองแสง */
+}
+
+
+/* ==========================================
+   2. จัด LAYOUT เนื้อหาให้เรียงเป็นบล็อกสี่เหลี่ยม (GRID)
+   ========================================== */
+
+/* คุมกล่องใหญ่ (Article) ให้เปิดระบบ Grid */
+article {
+    max-width: 1100px; /* ขยายความกว้างขึ้นเพื่อให้มีพื้นที่แบ่งสองฝั่ง */
+    margin: 40px auto;
+    padding: 0 20px;
+    
+    display: grid;
+    /* แบ่งเป็น 2 คอลัมน์ขนานกัน (ถ้าเปิดในมือถือจอแคบจะยุบเป็นแถวเดี่ยวให้เองอัตโนมัติ) */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
+    gap: 25px; /* ระยะห่างระหว่างกล่องสี่เหลี่ยม */
+}
+
+/* บังคับให้ส่วนหัวเรื่องบทความ ยืนเต็มความกว้างแถวบนสุดเสมอ ไม่ไปบีบเป็นกล่องเล็ก */
+article > header {
+    grid-column: 1 / -1; 
+    background: #111827;
+    padding: 30px;
+    border-radius: 8px;
+    border-left: 6px solid #ef4444; /* เส้นแดงหนาๆ ด้านซ้ายมือเพิ่มความสตรีท */
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+article > header h2 {
+    font-size: 1.9rem;
+    color: #ffffff; 
+    margin-bottom: 12px;
+}
+
+article > header h3 {
+    font-size: 1.1rem;
+    color: #94a3b8;
+    margin-bottom: 0; 
+}
+
+
+/* ==========================================
+   3. ดีไซน์กล่องการ์ดสี่เหลี่ยมสำหรับทฤษฎีทั้ง 4 ข้อ
+   ========================================== */
+
+/* ตัวกล่องหลัก (จะเรียงกันเป็นสี่เหลี่ยม 2x2 ตามระบบ Grid) */
+section {
+    background: #111827; /* พื้นหลังในกล่องสีเทาดำเข้ม */
+    border: 1px solid #1e293b; /* ขอบกล่อง */
+    border-radius: 8px; /* มุมโค้งมน */
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    
+    /* ระบบจัดระเบียบภายในเพื่อให้ความสูงแต่ละกล่องยืดเท่ากันอัตโนมัติ */
+    display: flex;
+    flex-direction: column;
+    
+    /* ใส่อนิเมชั่นตอนโหลดหน้าเว็บครั้งแรก */
+    animation: fadeInUp 0.6s ease-out both;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+}
+
+/* ตั้งเวลาให้กล่องสี่เหลี่ยมค่อยๆ โผล่เลื่อนขึ้นมาไล่เลี่ยกัน */
+section:nth-of-type(1) { animation-delay: 0.1s; }
+section:nth-of-type(2) { animation-delay: 0.2s; }
+section:nth-of-type(3) { animation-delay: 0.3s; }
+section:nth-of-type(4) { animation-delay: 0.4s; }
+
+/* ตัวหัวข้อในแต่ละกล่องการ์ด */
+section h2 {
+    background-color: #1e293b; 
+    padding: 15px 20px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 2px solid #2563eb; /* เส้นใต้หัวข้อสีฟ้าคมๆ */
+    transition: all 0.3s ease;
+}
+
+/* กล่องย่อยด้านในที่คุมข้อความทั้งหมด */
+section p {
+    padding: 18px 20px;
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    margin: 0;
+    flex-grow: 1; /* ดันเนื้อหาให้ยืดเต็มกล่องสี่เหลี่ยมเท่ากัน */
+}
+
+/* เส้นคั่นข้อความสีฟ้าจางๆ ภายในกล่องเดียวกัน */
+section p + p {
+    border-top: 1px solid #1e3a8a; 
+}
+
+
+/* ==========================================
+   4. ลูกเล่นพิเศษ (Hover & อนิเมชั่นนีออน)
+   ========================================== */
+
+/* จังหวะตอนเมาส์ชี้กล่องการ์ดสี่เหลี่ยม */
+section:hover {
+    transform: translateY(-6px) scale(1.01); /* กล่องลอยขึ้นและขยายใหญ่ขึ้นนิดเดียว */
+    border-color: #2563eb; /* เปลี่ยนสีขอบเป็นสีฟ้าเรืองแสง */
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25), 
+                0 0 10px rgba(239, 68, 68, 0.1); /* สาดแสงนีออนรอบกล่อง */
+}
+
+/* ปรับให้ส่วนหัวของการ์ดเรืองแสงสว่างขึ้นเมื่อชี้เมาส์ */
+section:hover h2 {
+    background-color: #172554; 
+    color: #38bdf8; 
+    text-shadow: 0 0 8px rgba(56, 189, 248, 0.6); 
+}
+
+/* คีย์เฟรมของอนิเมชั่นลอยขึ้นตอนเปิดเว็บ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* เอฟเฟกต์สีตัวอักษรนีออน (Highlight) */
+.highlight-red {
+    color: #ef4444;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+}
+
+.highlight-blue {
+    color: #38bdf8;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+}
+
+
+/* ==========================================
+   5. Footer ท้ายเว็บ
+   ========================================== */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #090d16;
+    color: #64748b;
+    font-size: 0.9rem;
+    border-top: 1px solid #1e293b;
+    margin-top: 50px;
+    grid-column: 1 / -1; /* ให้ Footer ยืดเต็มความกว้างแถวล่างสุดด้วย */
+}
+footer span {
+    color: #ef4444;
+}
